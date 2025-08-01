@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUVIP - Game Bài Đổi Thưởng</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        .banner-container {
+            width: 1920px;
+            height: 1080px;
+            background: linear-gradient(135deg, #1a0f0f 0%, #000000 50%, #2d1b1b 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Golden light rays effect */
+        .light-rays {
+            position: absolute;
+            top: -50%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            height: 200%;
+            background: radial-gradient(ellipse at center top, 
+                rgba(255, 215, 0, 0.8) 0%, 
+                rgba(255, 215, 0, 0.4) 20%, 
+                rgba(255, 215, 0, 0.1) 40%, 
+                transparent 60%);
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            0% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+
+        /* Floating particles */
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #FFD700;
+            border-radius: 50%;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .particle:nth-child(1) { top: 20%; left: 15%; animation-delay: 0s; }
+        .particle:nth-child(2) { top: 30%; left: 25%; animation-delay: 0.5s; }
+        .particle:nth-child(3) { top: 40%; left: 35%; animation-delay: 1s; }
+        .particle:nth-child(4) { top: 50%; left: 45%; animation-delay: 1.5s; }
+        .particle:nth-child(5) { top: 60%; left: 55%; animation-delay: 2s; }
+        .particle:nth-child(6) { top: 70%; left: 65%; animation-delay: 2.5s; }
+        .particle:nth-child(7) { top: 80%; left: 75%; animation-delay: 3s; }
+        .particle:nth-child(8) { top: 25%; left: 85%; animation-delay: 0.3s; }
+        .particle:nth-child(9) { top: 35%; left: 95%; animation-delay: 0.8s; }
+        .particle:nth-child(10) { top: 45%; left: 5%; animation-delay: 1.3s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) scale(1); opacity: 0.8; }
+            50% { transform: translateY(-20px) scale(1.2); opacity: 1; }
+        }
+
+        /* Main content container */
+        .content {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 90%;
+            max-width: 1600px;
+        }
+
+        /* Left section - Cards */
+        .cards-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .playing-cards {
+            display: flex;
+            gap: 10px;
+            transform: rotate(-15deg);
+        }
+
+        .card {
+            width: 80px;
+            height: 120px;
+            background: white;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            position: relative;
+            animation: cardGlow 2s ease-in-out infinite alternate;
+        }
+
+        .card.spades, .card.clubs {
+            color: black;
+        }
+
+        .card.hearts, .card.diamonds {
+            color: red;
+        }
+
+        .card .suit {
+            font-size: 24px;
+            margin-top: 5px;
+        }
+
+        @keyframes cardGlow {
+            0% { box-shadow: 0 4px 8px rgba(0,0,0,0.3), 0 0 10px rgba(255,215,0,0.3); }
+            100% { box-shadow: 0 4px 8px rgba(0,0,0,0.3), 0 0 20px rgba(255,215,0,0.6); }
+        }
+
+        /* Center section - Logo and title */
+        .center-section {
+            flex: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .logo-container {
+            position: relative;
+        }
+
+        .hexagon {
+            width: 200px;
+            height: 230px;
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 0 30px rgba(255,215,0,0.5);
+        }
+
+        .hexagon::before {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            right: 5px;
+            bottom: 5px;
+            background: linear-gradient(45deg, #B8860B, #DAA520);
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            z-index: -1;
+        }
+
+        .logo-text {
+            font-size: 36px;
+            font-weight: bold;
+            color: #FFD700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .stars {
+            display: flex;
+            gap: 5px;
+        }
+
+        .star {
+            color: #FFD700;
+            font-size: 16px;
+            text-shadow: 0 0 5px rgba(255,215,0,0.8);
+        }
+
+        .game-title {
+            font-size: 48px;
+            font-weight: bold;
+            color: #FFD700;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.8);
+            letter-spacing: 3px;
+            text-align: center;
+        }
+
+        .feature-text {
+            font-size: 32px;
+            font-weight: bold;
+            color: #FFD700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .spade-icon {
+            font-size: 24px;
+            color: #000;
+        }
+
+        /* Right section - Contact info */
+        .contact-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .divider {
+            width: 200px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #FFD700, transparent);
+            margin: 20px 0;
+        }
+
+        .website {
+            font-size: 28px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            letter-spacing: 2px;
+        }
+
+        .slogan {
+            font-size: 18px;
+            color: white;
+            text-align: center;
+            line-height: 1.4;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+            max-width: 300px;
+        }
+
+        /* Responsive adjustments for horizontal layout */
+        @media (max-width: 1920px) {
+            .banner-container {
+                transform: scale(0.8);
+                transform-origin: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="banner-container">
+        <!-- Light rays effect -->
+        <div class="light-rays"></div>
+        
+        <!-- Floating particles -->
+        <div class="particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+
+        <!-- Main content -->
+        <div class="content">
+            <!-- Left section - Playing cards -->
+            <div class="cards-section">
+                <div class="playing-cards">
+                    <div class="card spades">
+                        <div>A</div>
+                        <div class="suit">♠</div>
+                    </div>
+                    <div class="card clubs">
+                        <div>K</div>
+                        <div class="suit">♣</div>
+                    </div>
+                    <div class="card hearts">
+                        <div>A</div>
+                        <div class="suit">♥</div>
+                    </div>
+                    <div class="card diamonds">
+                        <div>K</div>
+                        <div class="suit">♦</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center section - Logo and title -->
+            <div class="center-section">
+                <div class="logo-container">
+                    <div class="hexagon">
+                        <div class="logo-text">SUVIP</div>
+                        <div class="stars">
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="game-title">GAME BÀI</div>
+                
+                <div class="feature-text">
+                    <span class="spade-icon">♠</span>
+                    ĐỔI THƯỞNG
+                    <span class="spade-icon">♠</span>
+                </div>
+            </div>
+
+            <!-- Right section - Contact info -->
+            <div class="contact-section">
+                <div class="divider"></div>
+                <div class="website">SU11.VIP</div>
+                <div class="slogan">Cổng game giải trí số 1 Việt Nam</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

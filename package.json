@@ -1,0 +1,16 @@
+{
+  "name": "suvip-banner-converter",
+  "version": "1.0.0",
+  "description": "Convert SUVIP banner from vertical to horizontal 1920x1080 format",
+  "main": "convert-to-image.js",
+  "scripts": {
+    "convert": "node convert-to-image.js",
+    "install-deps": "npm install puppeteer"
+  },
+  "dependencies": {
+    "puppeteer": "^21.0.0"
+  },
+  "keywords": ["banner", "image", "conversion", "suvip"],
+  "author": "",
+  "license": "MIT"
+}
